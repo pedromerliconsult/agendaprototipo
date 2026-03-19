@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgendaHealth - Sistema de Gestão para Clínicas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles/theme.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        'primary-dark': '#0284c7',
+                        'primary-light': '#bae6fd'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fas fa-calendar-check text-primary text-2xl mr-3"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">AgendaHealth</h1>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="#features" class="text-gray-600 hover:text-primary transition-colors">Recursos</a>
+                    <a href="#pricing" class="text-gray-600 hover:text-primary transition-colors">Planos</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary transition-colors">Contato</a>
+                    <button onclick="showLoginModal()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                        Entrar
+                    </button>
+                </div>
+                <button class="md:hidden text-gray-600" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div id="mobileMenu" class="hidden border-b bg-white md:hidden">
+        <div class="max-w-7xl mx-auto px-4 py-4 space-y-3">
+            <a href="#features" class="block text-gray-600 hover:text-primary transition-colors">Recursos</a>
+            <a href="#pricing" class="block text-gray-600 hover:text-primary transition-colors">Planos</a>
+            <a href="#contact" class="block text-gray-600 hover:text-primary transition-colors">Contato</a>
+            <button onclick="showLoginModal()" class="w-full bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                Entrar
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary to-primary-dark text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                Gestão Completa para sua Clínica
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 text-primary-light">
+                Reduza faltas, organize agendamentos e melhore o relacionamento com seus pacientes
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="showLoginModal()" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Começar Agora
+                </button>
+                <a href="#demo" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                    Ver Demonstração
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Recursos Principais</h3>
+                <p class="text-xl text-gray-600">Tudo o que você precisa para gerenciar sua clínica com eficiência</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-white w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-3">Agenda Inteligente</h4>
+                    <p class="text-gray-600">Visualização diária, semanal e mensal com gestão completa de horários e bloqueios.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-white w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-3">Gestão de Pacientes</h4>
+                    <p class="text-gray-600">Cadastro completo com histórico de atendimentos e pacotes de sessões.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-white w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-3">Pacotes e Serviços</h4>
+                    <p class="text-gray-600">Crie pacotes de sessões com validade e controle de uso.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-white w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-3">Relatórios e Analytics</h4>
+                    <p class="text-gray-600">Acompanhe faturamento, faltas, confirmações e desempenho da clínica.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-white w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-whatsapp"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-3">Mensagens WhatsApp</h4>
+                    <p class="text-gray-600">Envie lembretas e confirmações via WhatsApp com mensagens personalizadas.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-primary text-white w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="text-xl font-semibold text-gray-900 mb-3">Portal do Paciente</h4>
+                    <p class="text-gray-600">Permita que seus pacientes agendem sessões online de forma simples.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Planos e Preços</h3>
+                <p class="text-xl text-gray-600">Escolha o plano que melhor atende suas necessidades</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-gray-900 mb-4">Básico</h4>
+                    <div class="text-4xl font-bold text-primary mb-6">R$ 99<span class="text-lg text-gray-600">/mês</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Até 100 pacientes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 1 usuário</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Agenda completa</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Pacotes e serviços</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Relatórios básicos</li>
+                    </ul>
+                    <button onclick="showLoginModal()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transition-colors">
+                        Começar Agora
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 shadow-lg border-2 border-primary">
+                    <div class="bg-primary text-white text-center py-1 px-4 rounded-full text-sm mb-4">MAIS POPULAR</div>
+                    <h4 class="text-2xl font-bold text-gray-900 mb-4">Profissional</h4>
+                    <div class="text-4xl font-bold text-primary mb-6">R$ 199<span class="text-lg text-gray-600">/mês</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Até 500 pacientes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Até 3 usuários</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> CRM integrado</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Mensagens WhatsApp</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Relatórios avançados</li>
+                    </ul>
+                    <button onclick="showLoginModal()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transition-colors">
+                        Começar Agora
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 shadow-lg">
+                    <h4 class="text-2xl font-bold text-gray-900 mb-4">Business</h4>
+                    <div class="text-4xl font-bold text-primary mb-6">R$ 399<span class="text-lg text-gray-600">/mês</span></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Até 2000 pacientes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Até 10 usuários</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Domínio personalizado</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> API de integração</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Suporte prioritário</li>
+                    </ul>
+                    <button onclick="showLoginModal()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transition-colors">
+                        Começar Agora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-calendar-check text-primary text-2xl mr-3"></i>
+                        <h5 class="text-xl font-bold">AgendaHealth</h5>
+                    </div>
+                    <p class="text-gray-400">A solução completa para gestão de clínicas e consultórios.</p>
+                </div>
+                <div>
+                    <h6 class="font-semibold mb-4">Recursos</h6>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Agenda</a></li>
+                        <li><a href="#" class="hover:text-white">Pacientes</a></li>
+                        <li><a href="#" class="hover:text-white">Relatórios</a></li>
+                        <li><a href="#" class="hover:text-white">WhatsApp</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-semibold mb-4">Empresa</h6>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Sobre</a></li>
+                        <li><a href="#" class="hover:text-white">Planos</a></li>
+                        <li><a href="#" class="hover:text-white">Contato</a></li>
+                        <li><a href="#" class="hover:text-white">Suporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-semibold mb-4">Contato</h6>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-envelope mr-2"></i> contato@agendahealth.com.br</p>
+                        <p><i class="fas fa-phone mr-2"></i> (11) 4000-1234</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> São Paulo, SP</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 AgendaHealth. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Entrar</h3>
+                <button onclick="hideLoginModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                    <input type="email" id="loginEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Senha</label>
+                    <input type="password" id="loginPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                
+                <div class="flex items-center justify-between mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2">
+                        <span class="text-sm text-gray-600">Lembrar-me</span>
+                    </label>
+                    <a href="forgot-password.html" class="text-sm text-primary hover:text-primary-dark">Esqueceu a senha?</a>
+                </div>
+                
+                <button type="submit" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors font-medium">
+                    Entrar
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Não tem uma conta? <a href="#" class="text-primary hover:text-primary-dark font-medium">Cadastre-se</a></p>
+            </div>
+        </div>
+    </div>
+
+        <script src="js/app-data.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function hideLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const result = await authSystem.login(email, password);
+
+            if (!result.success) {
+                alert('Credenciais inv�lidas. Use superadmin@agendahealth.com / super123 ou admin@clinicamodelo.com.br / admin123.');
+                return;
+            }
+
+            window.location.href = result.user.role === 'super_admin'
+                ? 'super-admin/dashboard.html'
+                : 'clinic-admin/dashboard.html';
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideLoginModal();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                return;
+            }
+
+            window.location.href = currentUser.role === 'super_admin'
+                ? 'super-admin/dashboard.html'
+                : 'clinic-admin/dashboard.html';
+        });
+    </script>
+</body>
+</html>
+
