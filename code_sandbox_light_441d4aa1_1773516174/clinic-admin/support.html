@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suporte - AgendaHealth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="../styles/theme.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">AgendaHealth</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-700" id="userName">Clínica</span>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-md h-screen sticky top-0">
+            <div class="p-4">
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="appointments.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Agenda</span>
+                    </a>
+                    <a href="patients.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-user-injured"></i>
+                        <span>Pacientes</span>
+                    </a>
+                    <a href="services.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Serviços</span>
+                    </a>
+                    <a href="packages.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-box"></i>
+                        <span>Pacotes</span>
+                    </a>
+                    <a href="finance.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Financeiro</span>
+                    </a>
+                    <a href="reports.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Relatórios</span>
+                    </a>
+                    <a href="messages.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-envelope"></i>
+                        <span>Mensagens</span>
+                    </a>
+                    <a href="support.html" class="flex items-center space-x-3 bg-blue-50 text-blue-700 p-2 rounded-lg">
+                        <i class="fas fa-headset"></i>
+                        <span>Suporte</span>
+                    </a>
+                    <a href="settings.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Header -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-3xl font-bold text-gray-800">Suporte</h2>
+                    <button onclick="openTicketModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-plus mr-2"></i>Novo Ticket
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                            <i class="fas fa-clock text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Abertos</p>
+                            <p class="text-2xl font-bold text-gray-900" id="openTickets">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                            <i class="fas fa-user-clock text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Em Atendimento</p>
+                            <p class="text-2xl font-bold text-gray-900" id="inProgressTickets">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600">
+                            <i class="fas fa-check-circle text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Resolvidos</p>
+                            <p class="text-2xl font-bold text-gray-900" id="resolvedTickets">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-red-100 text-red-600">
+                            <i class="fas fa-exclamation-triangle text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm font-medium text-gray-600">Urgentes</p>
+                            <p class="text-2xl font-bold text-gray-900" id="urgentTickets">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Tickets -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden mb-6">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-medium text-gray-900">Tickets de Suporte</h3>
+                        <div class="flex gap-2">
+                            <select id="statusFilter" class="px-3 py-1 border border-gray-300 rounded text-sm">
+                                <option value="">Todos os status</option>
+                                <option value="open">Aberto</option>
+                                <option value="in_progress">Em atendimento</option>
+                                <option value="resolved">Resolvido</option>
+                                <option value="closed">Fechado</option>
+                            </select>
+                            <select id="priorityFilter" class="px-3 py-1 border border-gray-300 rounded text-sm">
+                                <option value="">Todas as prioridades</option>
+                                <option value="low">Baixa</option>
+                                <option value="medium">Média</option>
+                                <option value="high">Alta</option>
+                                <option value="urgent">Urgente</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ticket</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Assunto</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prioridade</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Última Atualização</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketsTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Tickets will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noTickets" class="text-center py-8 text-gray-500 hidden">
+                    <i class="fas fa-headset text-4xl mb-4"></i>
+                    <p>Nenhum ticket encontrado</p>
+                </div>
+            </div>
+
+            <!-- Support Messages -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-medium text-gray-900">Mensagens Recentes</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ticket</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Mensagem</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">De</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Messages will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noMessages" class="text-center py-8 text-gray-500 hidden">
+                    <i class="fas fa-comment-slash text-4xl mb-4"></i>
+                    <p>Nenhuma mensagem encontrada</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ticket Modal -->
+    <div id="ticketModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl bg-white rounded-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-lg font-semibold text-gray-900">Novo Ticket</h3>
+                <button onclick="closeTicketModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="ticketForm" class="space-y-4">
+                <input type="hidden" id="ticketId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Assunto *</label>
+                        <input type="text" id="ticketSubject" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Prioridade *</label>
+                        <select id="ticketPriority" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Selecione</option>
+                            <option value="low">Baixa</option>
+                            <option value="medium">Média</option>
+                            <option value="high">Alta</option>
+                            <option value="urgent">Urgente</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Categoria *</label>
+                    <select id="ticketCategory" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Selecione</option>
+                        <option value="technical">Técnico</option>
+                        <option value="billing">Financeiro</option>
+                        <option value="feature_request">Recurso</option>
+                        <option value="bug_report">Bug</option>
+                        <option value="general">Geral</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Descrição *</label>
+                    <textarea id="ticketDescription" rows="4" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" onclick="closeTicketModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Criar Ticket
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ticket Detail Modal -->
+    <div id="ticketDetailModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-full max-w-4xl bg-white rounded-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">Detalhes do Ticket</h3>
+                <button onclick="closeTicketDetailModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="ticketDetails" class="space-y-4">
+                <!-- Ticket details will be loaded here -->
+            </div>
+            <div class="mt-6 border-t pt-4">
+                <h4 class="text-md font-semibold text-gray-900 mb-3">Adicionar Mensagem</h4>
+                <form id="messageForm" class="space-y-3">
+                    <textarea id="messageContent" rows="3" placeholder="Digite sua mensagem..." 
+                              class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="closeTicketDetailModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                            Fechar
+                        </button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                            Enviar Mensagem
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+        <script src="../js/app-data.js"></script>
+<script>
+        let tickets = [];
+        let messages = [];
+        let currentClinicId = localStorage.getItem('clinicId');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTickets();
+            loadMessages();
+            document.getElementById('ticketForm').addEventListener('submit', saveTicket);
+            document.getElementById('messageForm').addEventListener('submit', sendMessage);
+            document.getElementById('statusFilter').addEventListener('change', filterTickets);
+            document.getElementById('priorityFilter').addEventListener('change', filterTickets);
+        });
+
+        // Load tickets
+        async function loadTickets() {
+            try {
+                const response = await fetch(`tables/support_tickets?clinic_id=${currentClinicId}&limit=100&sort=-created_at`);
+                const data = await response.json();
+                tickets = data.data;
+                updateSummaryCards();
+                renderTickets();
+            } catch (error) {
+                console.error('Error loading tickets:', error);
+                alert('Erro ao carregar tickets');
+            }
+        }
+
+        // Load messages
+        async function loadMessages() {
+            try {
+                const response = await fetch(`tables/support_messages?clinic_id=${currentClinicId}&limit=50&sort=-created_at`);
+                const data = await response.json();
+                messages = data.data;
+                renderMessages();
+            } catch (error) {
+                console.error('Error loading messages:', error);
+                alert('Erro ao carregar mensagens');
+            }
+        }
+
+        // Update summary cards
+        function updateSummaryCards() {
+            const openTickets = tickets.filter(t => t.status === 'open').length;
+            const inProgressTickets = tickets.filter(t => t.status === 'in_progress').length;
+            const resolvedTickets = tickets.filter(t => t.status === 'resolved').length;
+            const urgentTickets = tickets.filter(t => t.priority === 'urgent' && t.status !== 'resolved' && t.status !== 'closed').length;
+            
+            document.getElementById('openTickets').textContent = openTickets;
+            document.getElementById('inProgressTickets').textContent = inProgressTickets;
+            document.getElementById('resolvedTickets').textContent = resolvedTickets;
+            document.getElementById('urgentTickets').textContent = urgentTickets;
+        }
+
+        // Render tickets
+        function renderTickets() {
+            const tbody = document.getElementById('ticketsTableBody');
+            const noTickets = document.getElementById('noTickets');
+            
+            if (tickets.length === 0) {
+                tbody.innerHTML = '';
+                noTickets.classList.remove('hidden');
+                return;
+            }
+
+            noTickets.classList.add('hidden');
+            tbody.innerHTML = tickets.map(ticket => {
+                const priorityClass = {
+                    'low': 'bg-green-100 text-green-800',
+                    'medium': 'bg-yellow-100 text-yellow-800',
+                    'high': 'bg-orange-100 text-orange-800',
+                    'urgent': 'bg-red-100 text-red-800'
+                }[ticket.priority] || 'bg-gray-100 text-gray-800';
+                
+                const priorityText = {
+                    'low': 'Baixa',
+                    'medium': 'Média',
+                    'high': 'Alta',
+                    'urgent': 'Urgente'
+                }[ticket.priority] || 'Normal';
+                
+                const statusClass = {
+                    'open': 'bg-blue-100 text-blue-800',
+                    'in_progress': 'bg-yellow-100 text-yellow-800',
+                    'resolved': 'bg-green-100 text-green-800',
+                    'closed': 'bg-gray-100 text-gray-800'
+                }[ticket.status] || 'bg-gray-100 text-gray-800';
+                
+                const statusText = {
+                    'open': 'Aberto',
+                    'in_progress': 'Em atendimento',
+                    'resolved': 'Resolvido',
+                    'closed': 'Fechado'
+                }[ticket.status] || 'Desconhecido';
+                
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                        <i class="fas fa-ticket-alt text-blue-600"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-medium text-gray-900">#${ticket.id.slice(-6)}</div>
+                                    <div class="text-sm text-gray-500">${ticket.category}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm font-medium text-gray-900">${ticket.subject}</div>
+                            <div class="text-sm text-gray-500">${ticket.description.substring(0, 50)}...</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${priorityClass}">
+                                ${priorityText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            ${new Date(ticket.updated_at).toLocaleDateString('pt-BR')}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="viewTicket('${ticket.id}')" class="text-blue-600 hover:text-blue-900 mr-3">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button onclick="closeTicket('${ticket.id}')" class="text-green-600 hover:text-green-900 mr-3" ${ticket.status === 'resolved' || ticket.status === 'closed' ? 'disabled' : ''}>
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button onclick="deleteTicket('${ticket.id}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Render messages
+        function renderMessages() {
+            const tbody = document.getElementById('messagesTableBody');
+            const noMessages = document.getElementById('noMessages');
+            
+            if (messages.length === 0) {
+                tbody.innerHTML = '';
+                noMessages.classList.remove('hidden');
+                return;
+            }
+
+            noMessages.classList.add('hidden');
+            tbody.innerHTML = messages.map(message => {
+                const ticket = tickets.find(t => t.id === message.ticket_id);
+                const ticketSubject = ticket ? ticket.subject : 'Ticket não encontrado';
+                const fromText = message.is_from_clinic ? 'Clínica' : 'Suporte';
+                
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                            ${new Date(message.created_at).toLocaleDateString('pt-BR')}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">#${message.ticket_id.slice(-6)}</div>
+                            <div class="text-sm text-gray-500">${ticketSubject}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="text-sm text-gray-900 max-w-md">${message.content}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                                ${fromText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="viewMessage('${message.id}')" class="text-blue-600 hover:text-blue-900 mr-3">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button onclick="deleteMessage('${message.id}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Filter tickets
+        function filterTickets() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const priorityFilter = document.getElementById('priorityFilter').value;
+            
+            let filtered = tickets;
+            
+            if (statusFilter) {
+                filtered = filtered.filter(t => t.status === statusFilter);
+            }
+            
+            if (priorityFilter) {
+                filtered = filtered.filter(t => t.priority === priorityFilter);
+            }
+            
+            tickets = filtered;
+            renderTickets();
+        }
+
+        // Open ticket modal
+        function openTicketModal(ticketId = null) {
+            const modal = document.getElementById('ticketModal');
+            const form = document.getElementById('ticketForm');
+            
+            if (ticketId) {
+                const ticket = tickets.find(t => t.id === ticketId);
+                if (ticket) {
+                    document.getElementById('modalTitle').textContent = 'Editar Ticket';
+                    document.getElementById('ticketId').value = ticket.id;
+                    document.getElementById('ticketSubject').value = ticket.subject;
+                    document.getElementById('ticketPriority').value = ticket.priority;
+                    document.getElementById('ticketCategory').value = ticket.category;
+                    document.getElementById('ticketDescription').value = ticket.description;
+                }
+            } else {
+                document.getElementById('modalTitle').textContent = 'Novo Ticket';
+                form.reset();
+                document.getElementById('ticketId').value = '';
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Close ticket modal
+        function closeTicketModal() {
+            document.getElementById('ticketModal').classList.add('hidden');
+            document.getElementById('ticketForm').reset();
+        }
+
+        // Save ticket
+        async function saveTicket(e) {
+            e.preventDefault();
+            
+            const ticketId = document.getElementById('ticketId').value;
+            const ticketData = {
+                clinic_id: currentClinicId,
+                subject: document.getElementById('ticketSubject').value,
+                priority: document.getElementById('ticketPriority').value,
+                category: document.getElementById('ticketCategory').value,
+                description: document.getElementById('ticketDescription').value,
+                status: 'open'
+            };
+
+            try {
+                let response;
+                if (ticketId) {
+                    response = await fetch(`tables/support_tickets/${ticketId}`, {
+                        method: 'PUT',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(ticketData)
+                    });
+                } else {
+                    response = await fetch('tables/support_tickets', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(ticketData)
+                    });
+                }
+
+                if (response.ok) {
+                    alert('Ticket salvo com sucesso!');
+                    closeTicketModal();
+                    loadTickets();
+                } else {
+                    throw new Error('Erro ao salvar ticket');
+                }
+            } catch (error) {
+                console.error('Error saving ticket:', error);
+                alert('Erro ao salvar ticket');
+            }
+        }
+
+        // View ticket
+        function viewTicket(ticketId) {
+            const ticket = tickets.find(t => t.id === ticketId);
+            if (ticket) {
+                const ticketMessages = messages.filter(m => m.ticket_id === ticketId);
+                
+                let detailsHtml = `
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Ticket</label>
+                                <p class="text-sm text-gray-900">#${ticket.id.slice(-6)}</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Prioridade</label>
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                                    ticket.priority === 'urgent' ? 'bg-red-100 text-red-800' :
+                                    ticket.priority === 'high' ? 'bg-orange-100 text-orange-800' :
+                                    ticket.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-green-100 text-green-800'
+                                }">
+                                    ${ticket.priority === 'urgent' ? 'Urgente' :
+                                      ticket.priority === 'high' ? 'Alta' :
+                                      ticket.priority === 'medium' ? 'Média' : 'Baixa'}
+                                </span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Assunto</label>
+                            <p class="text-sm text-gray-900">${ticket.subject}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Descrição</label>
+                            <p class="text-sm text-gray-900">${ticket.description}</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Mensagens (${ticketMessages.length})</label>
+                            <div class="space-y-2 max-h-64 overflow-y-auto">
+                `;
+                
+                ticketMessages.forEach(message => {
+                    const fromText = message.is_from_clinic ? 'Clínica' : 'Suporte';
+                    detailsHtml += `
+                        <div class="p-3 rounded-lg ${message.is_from_clinic ? 'bg-blue-50' : 'bg-gray-50'}">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-sm font-medium text-gray-700">${fromText}</span>
+                                <span class="text-xs text-gray-500">${new Date(message.created_at).toLocaleString('pt-BR')}</span>
+                            </div>
+                            <p class="text-sm text-gray-900">${message.content}</p>
+                        </div>
+                    `;
+                });
+                
+                detailsHtml += `
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('ticketDetails').innerHTML = detailsHtml;
+                document.getElementById('ticketDetailModal').classList.remove('hidden');
+                
+                // Store current ticket ID for messaging
+                document.getElementById('ticketDetailModal').dataset.ticketId = ticketId;
+            }
+        }
+
+        // Close ticket detail modal
+        function closeTicketDetailModal() {
+            document.getElementById('ticketDetailModal').classList.add('hidden');
+            document.getElementById('messageForm').reset();
+        }
+
+        // Send message
+        async function sendMessage(e) {
+            e.preventDefault();
+            
+            const ticketId = document.getElementById('ticketDetailModal').dataset.ticketId;
+            const content = document.getElementById('messageContent').value;
+            
+            if (!content.trim()) {
+                alert('Digite uma mensagem');
+                return;
+            }
+
+            const messageData = {
+                clinic_id: currentClinicId,
+                ticket_id: ticketId,
+                content: content,
+                is_from_clinic: true
+            };
+
+            try {
+                const response = await fetch('tables/support_messages', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(messageData)
+                });
+
+                if (response.ok) {
+                    // Update ticket status if it's open
+                    const ticket = tickets.find(t => t.id === ticketId);
+                    if (ticket && ticket.status === 'open') {
+                        await fetch(`tables/support_tickets/${ticketId}`, {
+                            method: 'PATCH',
+                            headers: {'Content-Type': 'application/json'},
+                            body: JSON.stringify({status: 'in_progress'})
+                        });
+                    }
+                    
+                    alert('Mensagem enviada com sucesso!');
+                    document.getElementById('messageContent').value = '';
+                    loadTickets();
+                    loadMessages();
+                } else {
+                    throw new Error('Erro ao enviar mensagem');
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+                alert('Erro ao enviar mensagem');
+            }
+        }
+
+        // Close ticket
+        async function closeTicket(ticketId) {
+            if (confirm('Marcar este ticket como resolvido?')) {
+                try {
+                    const response = await fetch(`tables/support_tickets/${ticketId}`, {
+                        method: 'PATCH',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({status: 'resolved'})
+                    });
+
+                    if (response.ok) {
+                        alert('Ticket marcado como resolvido!');
+                        loadTickets();
+                    } else {
+                        throw new Error('Erro ao marcar ticket');
+                    }
+                } catch (error) {
+                    console.error('Error closing ticket:', error);
+                    alert('Erro ao marcar ticket como resolvido');
+                }
+            }
+        }
+
+        // Delete ticket
+        async function deleteTicket(ticketId) {
+            if (confirm('Tem certeza que deseja excluir este ticket?')) {
+                try {
+                    const response = await fetch(`tables/support_tickets/${ticketId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        alert('Ticket excluído com sucesso!');
+                        loadTickets();
+                    } else {
+                        throw new Error('Erro ao excluir ticket');
+                    }
+                } catch (error) {
+                    console.error('Error deleting ticket:', error);
+                    alert('Erro ao excluir ticket');
+                }
+            }
+        }
+
+        // View message
+        function viewMessage(messageId) {
+            const message = messages.find(m => m.id === messageId);
+            if (message) {
+                alert(`Mensagem:\n\n${message.content}\n\nData: ${new Date(message.created_at).toLocaleString('pt-BR')}`);
+            }
+        }
+
+        // Delete message
+        async function deleteMessage(messageId) {
+            if (confirm('Tem certeza que deseja excluir esta mensagem?')) {
+                try {
+                    const response = await fetch(`tables/support_messages/${messageId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        alert('Mensagem excluída com sucesso!');
+                        loadMessages();
+                    } else {
+                        throw new Error('Erro ao excluir mensagem');
+                    }
+                } catch (error) {
+                    console.error('Error deleting message:', error);
+                    alert('Erro ao excluir mensagem');
+                }
+            }
+        }
+
+        // Logout
+        function logout() {
+            localStorage.clear();
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

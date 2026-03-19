@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes - AgendaHealth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="../styles/theme.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">AgendaHealth</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-700" id="userName">Clínica</span>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-md h-screen sticky top-0">
+            <div class="p-4">
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="appointments.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Agenda</span>
+                    </a>
+                    <a href="patients.html" class="flex items-center space-x-3 bg-blue-50 text-blue-700 p-2 rounded-lg">
+                        <i class="fas fa-user-injured"></i>
+                        <span>Pacientes</span>
+                    </a>
+                    <a href="services.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Serviços</span>
+                    </a>
+                    <a href="packages.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-box"></i>
+                        <span>Pacotes</span>
+                    </a>
+                    <a href="finance.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Financeiro</span>
+                    </a>
+                    <a href="reports.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Relatórios</span>
+                    </a>
+                    <a href="messages.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-envelope"></i>
+                        <span>Mensagens</span>
+                    </a>
+                    <a href="support.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-headset"></i>
+                        <span>Suporte</span>
+                    </a>
+                    <a href="settings.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Header -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-3xl font-bold text-gray-800">Pacientes</h2>
+                    <button onclick="openPatientModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-plus mr-2"></i>Novo Paciente
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex-1 min-w-64">
+                        <input type="text" id="searchInput" placeholder="Buscar paciente por nome, telefone ou email..." 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="">Todos os status</option>
+                            <option value="active">Ativo</option>
+                            <option value="inactive">Inativo</option>
+                            <option value="suspended">Suspenso</option>
+                        </select>
+                        <button onclick="searchPatients()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients List -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Paciente</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contato</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pacotes</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Última Consulta</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientsTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Patients will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noPatients" class="text-center py-8 text-gray-500 hidden">
+                    <i class="fas fa-user-injured text-4xl mb-4"></i>
+                    <p>Nenhum paciente encontrado</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Patient Modal -->
+    <div id="patientModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl bg-white rounded-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-lg font-semibold text-gray-900">Novo Paciente</h3>
+                <button onclick="closePatientModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="patientForm" class="space-y-4">
+                <input type="hidden" id="patientId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nome *</label>
+                        <input type="text" id="patientName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Sobrenome *</label>
+                        <input type="text" id="patientLastName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Telefone *</label>
+                        <input type="tel" id="patientPhone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" id="patientEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Data de Nascimento</label>
+                        <input type="date" id="patientBirthDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Sexo</label>
+                        <select id="patientGender" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Selecione</option>
+                            <option value="M">Masculino</option>
+                            <option value="F">Feminino</option>
+                            <option value="O">Outro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">CPF</label>
+                        <input type="text" id="patientCpf" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Endereço</label>
+                    <input type="text" id="patientAddress" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Observações</label>
+                    <textarea id="patientObservations" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select id="patientStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="active">Ativo</option>
+                        <option value="inactive">Inativo</option>
+                        <option value="suspended">Suspenso</option>
+                    </select>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" onclick="closePatientModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Salvar Paciente
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <script src="../js/app-data.js"></script>
+<script>
+        let patients = [];
+        let currentClinicId = localStorage.getItem('clinicId');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPatients();
+            document.getElementById('patientForm').addEventListener('submit', savePatient);
+        });
+
+        // Load patients
+        async function loadPatients() {
+            try {
+                const response = await fetch(`tables/patients?clinic_id=${currentClinicId}&limit=100&sort=-created_at`);
+                const data = await response.json();
+                patients = data.data;
+                renderPatients();
+            } catch (error) {
+                console.error('Error loading patients:', error);
+                alert('Erro ao carregar pacientes');
+            }
+        }
+
+        // Render patients table
+        function renderPatients() {
+            const tbody = document.getElementById('patientsTableBody');
+            const noPatients = document.getElementById('noPatients');
+            
+            if (patients.length === 0) {
+                tbody.innerHTML = '';
+                noPatients.classList.remove('hidden');
+                return;
+            }
+
+            noPatients.classList.add('hidden');
+            tbody.innerHTML = patients.map(patient => {
+                const statusClass = patient.status === 'active' ? 'bg-green-100 text-green-800' : 
+                                  patient.status === 'inactive' ? 'bg-gray-100 text-gray-800' : 'bg-red-100 text-red-800';
+                const statusText = patient.status === 'active' ? 'Ativo' : 
+                                 patient.status === 'inactive' ? 'Inativo' : 'Suspenso';
+                
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                        <i class="fas fa-user text-blue-600"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-medium text-gray-900">${patient.name} ${patient.last_name}</div>
+                                    <div class="text-sm text-gray-500">${patient.cpf || 'CPF não informado'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${patient.phone}</div>
+                            <div class="text-sm text-gray-500">${patient.email || 'Email não informado'}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${patient.active_packages || 0} ativo(s)</div>
+                            <div class="text-sm text-gray-500">${patient.total_sessions || 0} sessões restantes</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${patient.last_appointment ? new Date(patient.last_appointment).toLocaleDateString('pt-BR') : 'Nunca'}</div>
+                            <div class="text-sm text-gray-500">${patient.last_appointment ? 'dias atrás' : '-'}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="editPatient('${patient.id}')" class="text-blue-600 hover:text-blue-900 mr-3">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="viewPatientPackages('${patient.id}')" class="text-green-600 hover:text-green-900 mr-3">
+                                <i class="fas fa-box"></i>
+                            </button>
+                            <button onclick="openWhatsApp('${patient.phone}', '${patient.name}')" class="text-green-600 hover:text-green-900 mr-3">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                            <button onclick="deletePatient('${patient.id}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Search patients
+        function searchPatients() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            let filtered = patients;
+            
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) ||
+                    p.last_name.toLowerCase().includes(searchTerm) ||
+                    p.phone.includes(searchTerm) ||
+                    (p.email && p.email.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            if (statusFilter) {
+                filtered = filtered.filter(p => p.status === statusFilter);
+            }
+            
+            patients = filtered;
+            renderPatients();
+        }
+
+        // Open patient modal
+        function openPatientModal(patientId = null) {
+            const modal = document.getElementById('patientModal');
+            const form = document.getElementById('patientForm');
+            
+            if (patientId) {
+                const patient = patients.find(p => p.id === patientId);
+                if (patient) {
+                    document.getElementById('modalTitle').textContent = 'Editar Paciente';
+                    document.getElementById('patientId').value = patient.id;
+                    document.getElementById('patientName').value = patient.name;
+                    document.getElementById('patientLastName').value = patient.last_name;
+                    document.getElementById('patientPhone').value = patient.phone;
+                    document.getElementById('patientEmail').value = patient.email || '';
+                    document.getElementById('patientBirthDate').value = patient.birth_date || '';
+                    document.getElementById('patientGender').value = patient.gender || '';
+                    document.getElementById('patientCpf').value = patient.cpf || '';
+                    document.getElementById('patientAddress').value = patient.address || '';
+                    document.getElementById('patientObservations').value = patient.observations || '';
+                    document.getElementById('patientStatus').value = patient.status;
+                }
+            } else {
+                document.getElementById('modalTitle').textContent = 'Novo Paciente';
+                form.reset();
+                document.getElementById('patientId').value = '';
+                document.getElementById('patientStatus').value = 'active';
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Close patient modal
+        function closePatientModal() {
+            document.getElementById('patientModal').classList.add('hidden');
+            document.getElementById('patientForm').reset();
+        }
+
+        // Save patient
+        async function savePatient(e) {
+            e.preventDefault();
+            
+            const patientId = document.getElementById('patientId').value;
+            const patientData = {
+                clinic_id: currentClinicId,
+                name: document.getElementById('patientName').value,
+                last_name: document.getElementById('patientLastName').value,
+                phone: document.getElementById('patientPhone').value,
+                email: document.getElementById('patientEmail').value,
+                birth_date: document.getElementById('patientBirthDate').value,
+                gender: document.getElementById('patientGender').value,
+                cpf: document.getElementById('patientCpf').value,
+                address: document.getElementById('patientAddress').value,
+                observations: document.getElementById('patientObservations').value,
+                status: document.getElementById('patientStatus').value
+            };
+
+            try {
+                let response;
+                if (patientId) {
+                    response = await fetch(`tables/patients/${patientId}`, {
+                        method: 'PUT',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(patientData)
+                    });
+                } else {
+                    response = await fetch('tables/patients', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(patientData)
+                    });
+                }
+
+                if (response.ok) {
+                    alert('Paciente salvo com sucesso!');
+                    closePatientModal();
+                    loadPatients();
+                } else {
+                    throw new Error('Erro ao salvar paciente');
+                }
+            } catch (error) {
+                console.error('Error saving patient:', error);
+                alert('Erro ao salvar paciente');
+            }
+        }
+
+        // Edit patient
+        function editPatient(patientId) {
+            openPatientModal(patientId);
+        }
+
+        // Delete patient
+        async function deletePatient(patientId) {
+            if (confirm('Tem certeza que deseja excluir este paciente?')) {
+                try {
+                    const response = await fetch(`tables/patients/${patientId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        alert('Paciente excluído com sucesso!');
+                        loadPatients();
+                    } else {
+                        throw new Error('Erro ao excluir paciente');
+                    }
+                } catch (error) {
+                    console.error('Error deleting patient:', error);
+                    alert('Erro ao excluir paciente');
+                }
+            }
+        }
+
+        // View patient packages
+        function viewPatientPackages(patientId) {
+            localStorage.setItem('selectedPatientId', patientId);
+            window.location.href = 'packages.html';
+        }
+
+        // Open WhatsApp
+        function openWhatsApp(phone, name) {
+            const cleanPhone = phone.replace(/\D/g, '');
+            const message = `Olá ${name}, tudo bem?`;
+            window.open(`https://wa.me/55${cleanPhone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Logout
+        function logout() {
+            localStorage.clear();
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

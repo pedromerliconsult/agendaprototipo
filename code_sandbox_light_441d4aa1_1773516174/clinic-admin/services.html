@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços - AgendaHealth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="../styles/theme.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">AgendaHealth</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-700" id="userName">Clínica</span>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-md h-screen sticky top-0">
+            <div class="p-4">
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="appointments.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Agenda</span>
+                    </a>
+                    <a href="patients.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-user-injured"></i>
+                        <span>Pacientes</span>
+                    </a>
+                    <a href="services.html" class="flex items-center space-x-3 bg-blue-50 text-blue-700 p-2 rounded-lg">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Serviços</span>
+                    </a>
+                    <a href="packages.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-box"></i>
+                        <span>Pacotes</span>
+                    </a>
+                    <a href="finance.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Financeiro</span>
+                    </a>
+                    <a href="reports.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Relatórios</span>
+                    </a>
+                    <a href="messages.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-envelope"></i>
+                        <span>Mensagens</span>
+                    </a>
+                    <a href="support.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-headset"></i>
+                        <span>Suporte</span>
+                    </a>
+                    <a href="settings.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Header -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-3xl font-bold text-gray-800">Serviços</h2>
+                    <button onclick="openServiceModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-plus mr-2"></i>Novo Serviço
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex-1 min-w-64">
+                        <input type="text" id="searchInput" placeholder="Buscar serviço por nome ou descrição..." 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="categoryFilter" class="px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="">Todas as categorias</option>
+                            <option value="massage">Massoterapia</option>
+                            <option value="physiotherapy">Fisioterapia</option>
+                            <option value="chiropractic">Quiropraxia</option>
+                            <option value="other">Outros</option>
+                        </select>
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="">Todos os status</option>
+                            <option value="active">Ativo</option>
+                            <option value="inactive">Inativo</option>
+                        </select>
+                        <button onclick="searchServices()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services List -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Serviço</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categoria</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duração</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preço</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="servicesTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Services will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noServices" class="text-center py-8 text-gray-500 hidden">
+                    <i class="fas fa-stethoscope text-4xl mb-4"></i>
+                    <p>Nenhum serviço encontrado</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl bg-white rounded-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-lg font-semibold text-gray-900">Novo Serviço</h3>
+                <button onclick="closeServiceModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="serviceForm" class="space-y-4">
+                <input type="hidden" id="serviceId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nome do Serviço *</label>
+                        <input type="text" id="serviceName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Categoria *</label>
+                        <select id="serviceCategory" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Selecione</option>
+                            <option value="massage">Massoterapia</option>
+                            <option value="physiotherapy">Fisioterapia</option>
+                            <option value="chiropractic">Quiropraxia</option>
+                            <option value="other">Outros</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Duração (minutos) *</label>
+                        <input type="number" id="serviceDuration" required min="5" step="5" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Preço (R$) *</label>
+                        <input type="number" id="servicePrice" required min="0" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                        <select id="serviceStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="active">Ativo</option>
+                            <option value="inactive">Inativo</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
+                    <textarea id="serviceDescription" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Preço de Custo (R$)</label>
+                    <input type="number" id="serviceCostPrice" min="0" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" onclick="closeServiceModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Salvar Serviço
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <script src="../js/app-data.js"></script>
+<script>
+        let services = [];
+        let currentClinicId = localStorage.getItem('clinicId');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadServices();
+            document.getElementById('serviceForm').addEventListener('submit', saveService);
+        });
+
+        // Load services
+        async function loadServices() {
+            try {
+                const response = await fetch(`tables/services?clinic_id=${currentClinicId}&limit=100&sort=-created_at`);
+                const data = await response.json();
+                services = data.data;
+                renderServices();
+            } catch (error) {
+                console.error('Error loading services:', error);
+                alert('Erro ao carregar serviços');
+            }
+        }
+
+        // Render services table
+        function renderServices() {
+            const tbody = document.getElementById('servicesTableBody');
+            const noServices = document.getElementById('noServices');
+            
+            if (services.length === 0) {
+                tbody.innerHTML = '';
+                noServices.classList.remove('hidden');
+                return;
+            }
+
+            noServices.classList.add('hidden');
+            tbody.innerHTML = services.map(service => {
+                const statusClass = service.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800';
+                const statusText = service.status === 'active' ? 'Ativo' : 'Inativo';
+                const categoryText = {
+                    'massage': 'Massoterapia',
+                    'physiotherapy': 'Fisioterapia',
+                    'chiropractic': 'Quiropraxia',
+                    'other': 'Outros'
+                }[service.category] || 'Outros';
+                
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                                        <i class="fas fa-stethoscope text-blue-600"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-medium text-gray-900">${service.name}</div>
+                                    <div class="text-sm text-gray-500">${service.description || 'Sem descrição'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">
+                                ${categoryText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${service.duration} min</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">R$ ${parseFloat(service.price).toFixed(2)}</div>
+                            ${service.cost_price ? `<div class="text-xs text-gray-500">Custo: R$ ${parseFloat(service.cost_price).toFixed(2)}</div>` : ''}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="editService('${service.id}')" class="text-blue-600 hover:text-blue-900 mr-3">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="duplicateService('${service.id}')" class="text-green-600 hover:text-green-900 mr-3">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button onclick="deleteService('${service.id}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Search services
+        function searchServices() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            let filtered = services;
+            
+            if (searchTerm) {
+                filtered = filtered.filter(s => 
+                    s.name.toLowerCase().includes(searchTerm) ||
+                    (s.description && s.description.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            if (categoryFilter) {
+                filtered = filtered.filter(s => s.category === categoryFilter);
+            }
+            
+            if (statusFilter) {
+                filtered = filtered.filter(s => s.status === statusFilter);
+            }
+            
+            services = filtered;
+            renderServices();
+        }
+
+        // Open service modal
+        function openServiceModal(serviceId = null) {
+            const modal = document.getElementById('serviceModal');
+            const form = document.getElementById('serviceForm');
+            
+            if (serviceId) {
+                const service = services.find(s => s.id === serviceId);
+                if (service) {
+                    document.getElementById('modalTitle').textContent = 'Editar Serviço';
+                    document.getElementById('serviceId').value = service.id;
+                    document.getElementById('serviceName').value = service.name;
+                    document.getElementById('serviceCategory').value = service.category;
+                    document.getElementById('serviceDuration').value = service.duration;
+                    document.getElementById('servicePrice').value = service.price;
+                    document.getElementById('serviceDescription').value = service.description || '';
+                    document.getElementById('serviceCostPrice').value = service.cost_price || '';
+                    document.getElementById('serviceStatus').value = service.status;
+                }
+            } else {
+                document.getElementById('modalTitle').textContent = 'Novo Serviço';
+                form.reset();
+                document.getElementById('serviceId').value = '';
+                document.getElementById('serviceStatus').value = 'active';
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Close service modal
+        function closeServiceModal() {
+            document.getElementById('serviceModal').classList.add('hidden');
+            document.getElementById('serviceForm').reset();
+        }
+
+        // Save service
+        async function saveService(e) {
+            e.preventDefault();
+            
+            const serviceId = document.getElementById('serviceId').value;
+            const serviceData = {
+                clinic_id: currentClinicId,
+                name: document.getElementById('serviceName').value,
+                category: document.getElementById('serviceCategory').value,
+                duration: parseInt(document.getElementById('serviceDuration').value),
+                price: parseFloat(document.getElementById('servicePrice').value),
+                description: document.getElementById('serviceDescription').value,
+                cost_price: document.getElementById('serviceCostPrice').value ? parseFloat(document.getElementById('serviceCostPrice').value) : null,
+                status: document.getElementById('serviceStatus').value
+            };
+
+            try {
+                let response;
+                if (serviceId) {
+                    response = await fetch(`tables/services/${serviceId}`, {
+                        method: 'PUT',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(serviceData)
+                    });
+                } else {
+                    response = await fetch('tables/services', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(serviceData)
+                    });
+                }
+
+                if (response.ok) {
+                    alert('Serviço salvo com sucesso!');
+                    closeServiceModal();
+                    loadServices();
+                } else {
+                    throw new Error('Erro ao salvar serviço');
+                }
+            } catch (error) {
+                console.error('Error saving service:', error);
+                alert('Erro ao salvar serviço');
+            }
+        }
+
+        // Edit service
+        function editService(serviceId) {
+            openServiceModal(serviceId);
+        }
+
+        // Duplicate service
+        function duplicateService(serviceId) {
+            const service = services.find(s => s.id === serviceId);
+            if (service) {
+                const duplicatedService = {
+                    ...service,
+                    name: `${service.name} (Cópia)`,
+                    id: null
+                };
+                
+                document.getElementById('modalTitle').textContent = 'Duplicar Serviço';
+                document.getElementById('serviceId').value = '';
+                document.getElementById('serviceName').value = duplicatedService.name;
+                document.getElementById('serviceCategory').value = duplicatedService.category;
+                document.getElementById('serviceDuration').value = duplicatedService.duration;
+                document.getElementById('servicePrice').value = duplicatedService.price;
+                document.getElementById('serviceDescription').value = duplicatedService.description || '';
+                document.getElementById('serviceCostPrice').value = duplicatedService.cost_price || '';
+                document.getElementById('serviceStatus').value = duplicatedService.status;
+                
+                document.getElementById('serviceModal').classList.remove('hidden');
+            }
+        }
+
+        // Delete service
+        async function deleteService(serviceId) {
+            if (confirm('Tem certeza que deseja excluir este serviço?')) {
+                try {
+                    const response = await fetch(`tables/services/${serviceId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        alert('Serviço excluído com sucesso!');
+                        loadServices();
+                    } else {
+                        throw new Error('Erro ao excluir serviço');
+                    }
+                } catch (error) {
+                    console.error('Error deleting service:', error);
+                    alert('Erro ao excluir serviço');
+                }
+            }
+        }
+
+        // Logout
+        function logout() {
+            localStorage.clear();
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>

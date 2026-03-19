@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Paciente - ClÃ­nica Modelo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="../styles/theme.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/locale/pt-br.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        'primary-dark': '#0284c7',
+                        'primary-light': '#bae6fd',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <img src="https://via.placeholder.com/50x50" alt="Logo" class="w-12 h-12 rounded-full mr-3">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">ClÃ­nica Modelo</h1>
+                        <p class="text-sm text-gray-600">Fisioterapia e Bem-estar</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="https://wa.me/551112345678" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                        <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                    </a>
+                    <button onclick="openLoginModal()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                        <i class="fas fa-user mr-2"></i>Entrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-primary to-primary-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                Agende sua sessÃ£o online
+            </h2>
+            <p class="text-xl mb-8 text-primary-light">
+                RÃ¡pido, fÃ¡cil e sem complicaÃ§Ã£o
+            </p>
+            <button onclick="scrollToBooking()" class="bg-white text-primary px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors font-medium">
+                Agendar Agora
+            </button>
+        </div>
+    </section>
+
+    <!-- Booking Steps -->
+    <section id="booking" class="py-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Complete seu agendamento em 4 passos</h3>
+                
+                <div class="flex justify-center mb-8">
+                    <div class="flex items-center space-x-4">
+                        <div class="step-indicator active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-label">ServiÃ§o</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-indicator" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Data</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-indicator" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-label">HorÃ¡rio</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step-indicator" data-step="4">
+                            <span class="step-number">4</span>
+                            <span class="step-label">Dados</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Service Selection -->
+                <div id="step1" class="step-content active">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-6">Escolha o serviÃ§o desejado</h4>
+                    <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                        <!-- Services will be loaded here -->
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="nextStep()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                            PrÃ³ximo <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Date Selection -->
+                <div id="step2" class="step-content hidden">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-6">Selecione a data</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Data</label>
+                            <input type="date" id="bookingDate" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h5 class="font-medium text-gray-900 mb-2">InformaÃ§Ãµes</h5>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>ConfirmaÃ§Ã£o por WhatsApp</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Lembrete 24h antes</li>
+                                <li><i class="fas fa-check text-green-500 mr-2"></i>Cancelamento gratuito atÃ© 24h</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-8">
+                        <button onclick="previousStep()" class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-arrow-left mr-2"></i>Anterior
+                        </button>
+                        <button onclick="nextStep()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                            PrÃ³ximo <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Time Selection -->
+                <div id="step3" class="step-content hidden">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-6">Escolha o horÃ¡rio</h4>
+                    <div id="timeSlots" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+                        <!-- Time slots will be loaded here -->
+                    </div>
+                    <div class="flex justify-between mt-8">
+                        <button onclick="previousStep()" class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-200 transition-colors">
+                            <i class="fas fa-arrow-left mr-2"></i>Anterior
+                        </button>
+                        <button onclick="nextStep()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                            PrÃ³ximo <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Patient Information -->
+                <div id="step4" class="step-content hidden">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-6">Seus dados</h4>
+                    <form id="bookingForm" onsubmit="submitBooking(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Nome completo *</label>
+                                <input type="text" id="patientName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">Telefone *</label>
+                                <input type="tel" id="patientPhone" required placeholder="(11) 91234-5678" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="patientEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">ObservaÃ§Ãµes</label>
+                            <textarea id="patientNotes" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                        </div>
+                        <div class="flex justify-between">
+                            <button type="button" onclick="previousStep()" class="bg-gray-100 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-200 transition-colors">
+                                <i class="fas fa-arrow-left mr-2"></i>Anterior
+                            </button>
+                            <button type="submit" class="bg-success text-white px-6 py-2 rounded-lg hover:bg-green-600 transition-colors">
+                                <i class="fas fa-check mr-2"></i>Confirmar Agendamento
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Portal -->
+    <section class="py-12 bg-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Acesse seu portal</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-6 bg-gray-50 rounded-lg">
+                        <i class="fas fa-calendar-check text-primary text-3xl mb-4"></i>
+                        <h4 class="font-semibold text-gray-900 mb-2">PrÃ³ximas SessÃµes</h4>
+                        <p class="text-gray-600 text-sm">Visualize seus agendamentos confirmados</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-lg">
+                        <i class="fas fa-history text-primary text-3xl mb-4"></i>
+                        <h4 class="font-semibold text-gray-900 mb-2">HistÃ³rico</h4>
+                        <p class="text-gray-600 text-sm">Acompanhe suas sessÃµes anteriores</p>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-lg">
+                        <i class="fas fa-box text-primary text-3xl mb-4"></i>
+                        <h4 class="font-semibold text-gray-900 mb-2">Meus Pacotes</h4>
+                        <p class="text-gray-600 text-sm">Gerencie seus pacotes de sessÃµes</p>
+                    </div>
+                </div>
+                <div class="text-center mt-8">
+                    <button onclick="openLoginModal()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                        Entrar no Portal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">&copy; 2024 ClÃ­nica Modelo. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">Acessar Portal</h3>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="loginForm" onsubmit="loginPatient(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Telefone</label>
+                    <input type="tel" id="loginPhone" required placeholder="(11) 91234-5678" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">CÃ³digo de acesso</label>
+                    <input type="text" id="loginCode" required placeholder="CÃ³digo enviado por WhatsApp" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                    Entrar
+                </button>
+            </form>
+            <div class="mt-4 text-center">
+                <button onclick="sendAccessCode()" class="text-primary hover:text-primary-dark text-sm">
+                    Enviar cÃ³digo por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app-data.js"></script>
+    <script>
+        // VariÃ¡veis globais
+        let currentStep = 1;
+        let selectedService = null;
+        let selectedDate = null;
+        let selectedTime = null;
+        let services = [];
+
+        // FunÃ§Ãµes de navegaÃ§Ã£o
+        function scrollToBooking() {
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function nextStep() {
+            if (validateStep(currentStep)) {
+                document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+                document.getElementById(`step${currentStep}`).classList.add('hidden');
+                
+                currentStep++;
+                
+                document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+                document.getElementById(`step${currentStep}`).classList.remove('hidden');
+
+                if (currentStep === 3) {
+                    loadTimeSlots();
+                }
+            }
+        }
+
+        function previousStep() {
+            document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            
+            currentStep--;
+            
+            document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+            document.getElementById(`step${currentStep}`).classList.remove('hidden');
+        }
+
+        function validateStep(step) {
+            switch (step) {
+                case 1:
+                    return selectedService !== null;
+                case 2:
+                    selectedDate = document.getElementById('bookingDate').value;
+                    return selectedDate !== '';
+                case 3:
+                    return selectedTime !== null;
+                default:
+                    return true;
+            }
+        }
+
+        // Carregar serviÃ§os
+        async function loadServices() {
+            try {
+                const response = await fetch('/tables/services?clinic_id=clinic_001');
+                const data = await response.json();
+                services = data.data || [];
+                
+                const grid = document.getElementById('servicesGrid');
+                grid.innerHTML = '';
+                
+                services.forEach(service => {
+                    const serviceCard = document.createElement('div');
+                    serviceCard.className = 'border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary hover:shadow-md transition-all';
+                    serviceCard.onclick = () => selectService(service, serviceCard);
+                    serviceCard.innerHTML = `
+                        <div class="flex items-start justify-between mb-3">
+                            <h5 class="font-semibold text-gray-900">${service.name}</h5>
+                            <span class="text-primary font-bold">R$ ${service.price}</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-3">${service.description || 'Sem descriÃ§Ã£o'}</p>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="fas fa-clock mr-1"></i>${service.duration_minutes} min</span>
+                            <span><i class="fas fa-hourglass-half mr-1"></i>${service.gap_minutes || 0} min</span>
+                        </div>
+                    `;
+                    grid.appendChild(serviceCard);
+                }
+            } catch (error) {
+                console.error('Erro ao carregar serviÃ§os:', error);
+            }
+        }
+
+        function selectService(service, cardElement) {
+            selectedService = service;
+            // Remove seleÃ§Ã£o anterior
+            document.querySelectorAll('#servicesGrid > div').forEach(card => {
+                card.classList.remove('border-primary', 'bg-primary', 'bg-opacity-5');
+                card.classList.add('border-gray-200');
+            }
+            // Adiciona seleÃ§Ã£o
+            cardElement.classList.remove('border-gray-200');
+            cardElement.classList.add('border-primary', 'bg-primary', 'bg-opacity-5');
+        }
+
+        // Carregar horÃ¡rios disponÃ­veis
+        function loadTimeSlots() {
+            const timeSlots = [
+                '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+                '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30'
+            ];
+            
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = '';
+            
+            timeSlots.forEach(time => {
+                const timeButton = document.createElement('button');
+                timeButton.type = 'button';
+                timeButton.className = 'p-3 border border-gray-300 rounded-lg hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-colors';
+                timeButton.onclick = () => selectTime(time, timeButton);
+                timeButton.textContent = time;
+                container.appendChild(timeButton);
+            }
+        }
+
+        function selectTime(time, button) {
+            selectedTime = time;
+            // Remove seleÃ§Ã£o anterior
+            document.querySelectorAll('#timeSlots button').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white', 'border-primary');
+                btn.classList.add('border-gray-300');
+            }
+            // Adiciona seleÃ§Ã£o
+            button.classList.remove('border-gray-300');
+            button.classList.add('bg-primary', 'text-white', 'border-primary');
+        }
+
+        // Submeter agendamento
+        async function submitBooking(event) {
+            event.preventDefault();
+            
+            const bookingData = {
+                clinic_id: 'clinic_001',
+                service_id: selectedService.id,
+                scheduled_start: `${selectedDate}T${selectedTime}:00`,
+                patient_name: document.getElementById('patientName').value,
+                patient_phone: document.getElementById('patientPhone').value,
+                patient_email: document.getElementById('patientEmail').value,
+                notes: document.getElementById('patientNotes').value,
+                status: 'requested'
+            };
+
+            try {
+                const response = await fetch('/tables/appointments', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(bookingData)
+                }
+
+                if (response.ok) {
+                    alert('Agendamento solicitado com sucesso! VocÃª receberÃ¡ uma confirmaÃ§Ã£o por WhatsApp.');
+                    // Reset form
+                    document.getElementById('bookingForm').reset();
+                    currentStep = 1;
+                    selectedService = null;
+                    selectedDate = null;
+                    selectedTime = null;
+                    
+                    // Reset steps
+                    document.querySelectorAll('.step-content').forEach(step => step.classList.add('hidden'));
+                    document.querySelectorAll('.step-indicator').forEach(indicator => indicator.classList.remove('active'));
+                    
+                    document.getElementById('step1').classList.remove('hidden');
+                    document.querySelector('[data-step="1"]').classList.add('active');
+                } else {
+                    alert('Erro ao solicitar agendamento. Tente novamente.');
+                }
+            } catch (error) {
+                console.error('Erro ao submeter agendamento:', error);
+                alert('Erro ao solicitar agendamento. Tente novamente.');
+            }
+        }
+
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        function loginPatient(event) {
+            event.preventDefault();
+            const phone = document.getElementById('loginPhone').value.replace(/\D/g, '');
+            const code = document.getElementById('loginCode').value.trim();
+            const savedCode = localStorage.getItem(`patientAccessCode:${phone}`);
+            const patient = (window.AgendaHealthData.getTable('patients') || []).find(item => item.phone.replace(/\D/g, '') === phone);
+
+            if (!patient || !savedCode || savedCode !== code) {
+                alert('Telefone ou código inválido.');
+                return;
+            }
+
+            localStorage.setItem('patientSession', JSON.stringify({ patientId: patient.id, phone }));
+            alert(`Bem-vindo(a), ${patient.name}! Seu acesso foi liberado neste navegador.`);
+            closeLoginModal();
+        }
+
+        function sendAccessCode() {
+            const phone = document.getElementById('loginPhone').value.replace(/\D/g, '');
+            if (!phone) {
+                alert('Informe o telefone para gerar o código.');
+                return;
+            }
+
+            const accessCode = '123456';
+            localStorage.setItem(`patientAccessCode:${phone}`, accessCode);
+            alert(`Código de demonstração gerado: ${accessCode}`);
+        }
+    </script>
+
+    <style>
+        .step-indicator {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .step-indicator.active .step-number {
+            background: #0ea5e9;
+            color: white;
+        }
+
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background: #e5e7eb;
+            margin: 0 10px;
+            margin-top: 20px;
+        }
+
+        .step-content {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</body>
+</html>
+
+

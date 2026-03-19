@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Clínica - AgendaHealth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="../styles/theme.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/locale/pt-br.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        'primary-dark': '#0284c7',
+                        'primary-light': '#bae6fd',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Sidebar -->
+    <div class="fixed inset-y-0 left-0 w-64 bg-gray-900 text-white shadow-lg transform transition-transform duration-200 ease-in-out z-30" id="sidebar">
+        <div class="flex items-center justify-between p-4 border-b border-gray-700">
+            <div class="flex items-center">
+                <img src="https://via.placeholder.com/40x40" alt="Logo" class="w-10 h-10 rounded-full mr-3">
+                <div>
+                    <h1 class="text-lg font-bold">Clínica Modelo</h1>
+                    <p class="text-xs text-gray-400">Plano Profissional</p>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="md:hidden text-gray-400 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <nav class="p-4 space-y-2">
+            <a href="dashboard.html" class="flex items-center px-4 py-3 bg-primary rounded-lg text-white hover:bg-primary-dark transition-colors">
+                <i class="fas fa-tachometer-alt mr-3"></i>
+                Dashboard
+            </a>
+            <a href="appointments.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-calendar-alt mr-3"></i>
+                Agenda
+            </a>
+            <a href="patients.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-users mr-3"></i>
+                Pacientes
+            </a>
+            <a href="services.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-stethoscope mr-3"></i>
+                Serviços
+            </a>
+            <a href="packages.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-box mr-3"></i>
+                Pacotes
+            </a>
+            <a href="finance.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-dollar-sign mr-3"></i>
+                Financeiro
+            </a>
+            <a href="reports.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-chart-bar mr-3"></i>
+                Relatórios
+            </a>
+            <a href="messages.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fab fa-whatsapp mr-3"></i>
+                Mensagens
+            </a>
+            <a href="patients.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-heart mr-3"></i>
+                CRM
+            </a>
+            <a href="support.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-headset mr-3"></i>
+                Suporte
+            </a>
+            <a href="settings.html" class="flex items-center px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors">
+                <i class="fas fa-cog mr-3"></i>
+                Configurações
+            </a>
+        </nav>
+        
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-700">
+            <div class="flex items-center mb-3">
+                <img src="https://via.placeholder.com/40x40" alt="Avatar" class="w-10 h-10 rounded-full mr-3">
+                <div>
+                    <p class="text-sm font-medium">Dr. João Silva</p>
+                    <p class="text-xs text-gray-400">Administrador</p>
+                </div>
+            </div>
+            <button onclick="logout()" class="w-full bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                <i class="fas fa-sign-out-alt mr-2"></i>Sair
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="md:ml-64 min-h-screen">
+        <!-- Top Bar -->
+        <header class="bg-white shadow-sm border-b px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <button onclick="toggleSidebar()" class="md:hidden text-gray-600 hover:text-gray-900 mr-4">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-2xl font-bold text-gray-900">Dashboard</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-gray-900 relative">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <div class="flex items-center">
+                        <img src="https://via.placeholder.com/40x40" alt="Avatar" class="w-10 h-10 rounded-full">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="p-6">
+            <section class="mb-8">
+                <div class="bg-white rounded-2xl p-6">
+                    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                        <div>
+                            <p class="text-sm uppercase tracking-[0.2em] text-gray-500">Painel da clínica</p>
+                            <h3 class="text-3xl font-bold text-gray-900 mt-2">Resumo claro do dia</h3>
+                            <p class="text-gray-600 mt-2">Os atalhos principais e os indicadores críticos ficam concentrados aqui para a navegação não travar nem ficar confusa.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 lg:w-[420px]">
+                            <button onclick="openNewAppointment()" class="bg-primary text-white p-4 rounded-lg hover:bg-primary-dark transition-colors text-center">
+                                <i class="fas fa-plus text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Novo agendamento</p>
+                            </button>
+                            <button onclick="openNewPatient()" class="bg-success text-white p-4 rounded-lg hover:bg-green-600 transition-colors text-center">
+                                <i class="fas fa-user-plus text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Novo paciente</p>
+                            </button>
+                            <button onclick="openWhatsApp()" class="bg-green-500 text-white p-4 rounded-lg hover:bg-green-600 transition-colors text-center">
+                                <i class="fab fa-whatsapp text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Mensagens</p>
+                            </button>
+                            <button onclick="window.location.href='settings.html'" class="bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700 transition-colors text-center">
+                                <i class="fas fa-cog text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Configurações</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Atendimentos Hoje</p>
+                            <p class="text-3xl font-bold text-gray-900" id="appointmentsToday">0</p>
+                        </div>
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <i class="fas fa-calendar-check text-blue-600 text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-600 text-sm font-medium">
+                            <i class="fas fa-arrow-up mr-1"></i>+5%
+                        </span>
+                        <span class="text-gray-600 text-sm ml-2">vs ontem</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Confirmações Pendentes</p>
+                            <p class="text-3xl font-bold text-warning" id="pendingConfirmations">0</p>
+                        </div>
+                        <div class="bg-yellow-100 p-3 rounded-full">
+                            <i class="fas fa-clock text-warning text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" onclick="sendPendingConfirmations()" class="text-primary hover:text-primary-dark text-sm font-medium">
+                            Enviar confirmações <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Faltas</p>
+                            <p class="text-3xl font-bold text-danger" id="noShows">0</p>
+                        </div>
+                        <div class="bg-red-100 p-3 rounded-full">
+                            <i class="fas fa-user-times text-danger text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-red-600 text-sm font-medium">Semana atual</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Faturamento Mês</p>
+                            <p class="text-3xl font-bold text-success" id="monthlyRevenue">R$ 0</p>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-dollar-sign text-success text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center">
+                        <span class="text-green-600 text-sm font-medium">
+                            <i class="fas fa-arrow-up mr-1"></i>+12%
+                        </span>
+                        <span class="text-gray-600 text-sm ml-2">vs mês anterior</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Next Appointments -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-gray-900">Próximas Sessões</h3>
+                        <a href="appointments.html" class="text-primary hover:text-primary-dark text-sm font-medium">Ver todos</a>
+                    </div>
+                    <div class="p-6">
+                        <div id="nextAppointments" class="space-y-4">
+                            <!-- Appointments will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alerts -->
+                <div class="bg-white rounded-lg shadow">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Prioridades</h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="alerts" class="space-y-4">
+                            <!-- Alerts will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+                <!-- Patients Without Return -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Pacientes Sem Retorno</h4>
+                    <div id="patientsWithoutReturn" class="space-y-3">
+                        <!-- Patients will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Expiring Packages -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Pacotes Vencendo</h4>
+                    <div id="expiringPackages" class="space-y-3">
+                        <!-- Packages will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Today's Schedule -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Horários de Hoje</h4>
+                    <div id="todayScheduleLegacy" class="space-y-3 hidden">
+                        <!-- Schedule will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow p-6 mt-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h4 class="text-lg font-semibold text-gray-900">Agenda resumida de hoje</h4>
+                    <a href="appointments.html" class="text-primary hover:text-primary-dark text-sm font-medium">Abrir agenda completa</a>
+                </div>
+                <div id="todaySchedule" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+                    <!-- Schedule will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/app-data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        // Verificar autenticação
+        if (!requireAuth('clinic_admin')) {
+            window.location.href = '../index.html';
+        }
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('translate-x-0');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        // Logout function
+        function logout() {
+            authSystem.logout();
+        }
+
+        // Quick action functions
+        function openNewAppointment() {
+            window.location.href = 'appointments.html?action=new';
+        }
+
+        function openNewPatient() {
+            window.location.href = 'patients.html?action=new';
+        }
+
+        function openWhatsApp() {
+            window.location.href = 'messages.html';
+        }
+
+        function openFinancial() {
+            window.location.href = 'finance.html';
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            try {
+                const clinicId = getCurrentClinicId();
+                
+                // Carregar agendamentos do dia
+                const today = new Date().toISOString().split('T')[0];
+                const appointmentsResponse = await fetch(`/tables/appointments?clinic_id=${clinicId}&scheduled_start=${today}`);
+                const appointmentsData = await appointmentsResponse.json();
+
+                // Carregar pacientes
+                const patientsResponse = await fetch(`/tables/patients?clinic_id=${clinicId}`);
+                const patientsData = await patientsResponse.json();
+
+                // Carregar pacotes
+                const packagesResponse = await fetch(`/tables/patient_packages?clinic_id=${clinicId}`);
+                const packagesData = await packagesResponse.json();
+
+                const financeResponse = await fetch(`/tables/financial_transactions?clinic_id=${clinicId}`);
+                const financeData = await financeResponse.json();
+
+                // Atualizar estatísticas
+                const todayAppointments = appointmentsData.data || [];
+                document.getElementById('appointmentsToday').textContent = todayAppointments.length;
+                
+                const pendingConfirmations = todayAppointments.filter(a => a.status === 'pending_confirmation').length;
+                document.getElementById('pendingConfirmations').textContent = pendingConfirmations;
+                
+                const noShows = todayAppointments.filter(a => a.status === 'no_show').length;
+                document.getElementById('noShows').textContent = noShows;
+
+                // Calcular faturamento mensal
+                const monthlyRevenue = (financeData.data || [])
+                    .filter(item => item.type === 'income')
+                    .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+                document.getElementById('monthlyRevenue').textContent = `R$ ${monthlyRevenue.toLocaleString('pt-BR')}`;
+
+                // Preencher próximas sessões
+                populateNextAppointments(todayAppointments);
+
+                // Preencher alertas
+                populateAlerts(todayAppointments, patientsData.data || []);
+
+                // Preencher informações adicionais
+                populateAdditionalInfo(patientsData.data || [], packagesData.data || []);
+
+            } catch (error) {
+                console.error('Erro ao carregar dados:', error);
+            }
+        }
+
+        function populateNextAppointments(appointments) {
+            const container = document.getElementById('nextAppointments');
+            container.innerHTML = '';
+
+            if (appointments.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">Nenhum agendamento para hoje</p>';
+                return;
+            }
+
+            // Ordenar por horário
+            appointments.sort((a, b) => new Date(a.scheduled_start) - new Date(b.scheduled_end));
+
+            appointments.slice(0, 5).forEach(appointment => {
+                const time = moment(appointment.scheduled_start).format('HH:mm');
+                const statusColor = {
+                    'confirmed': 'text-green-600 bg-green-100',
+                    'pending_confirmation': 'text-yellow-600 bg-yellow-100',
+                    'completed': 'text-blue-600 bg-blue-100',
+                    'no_show': 'text-red-600 bg-red-100'
+                }[appointment.status] || 'text-gray-600 bg-gray-100';
+
+                const appointmentElement = document.createElement('div');
+                appointmentElement.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                appointmentElement.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center font-bold">
+                            ${time}
+                        </div>
+                        <div class="ml-3">
+                            <p class="font-medium text-gray-900">${appointment.patient_name || 'Paciente'}</p>
+                            <p class="text-sm text-gray-600">${appointment.service_name || 'Serviço'}</p>
+                        </div>
+                    </div>
+                    <span class="px-2 py-1 rounded-full text-xs font-medium ${statusColor}">
+                        ${appointment.status === 'confirmed' ? 'Confirmado' : 
+                          appointment.status === 'pending_confirmation' ? 'Pendente' :
+                          appointment.status === 'completed' ? 'Concluído' :
+                          appointment.status === 'no_show' ? 'Falta' : 'Desconhecido'}
+                    </span>
+                `;
+                container.appendChild(appointmentElement);
+            });
+        }
+
+        function populateAlerts(appointments, patients) {
+            const container = document.getElementById('alerts');
+            container.innerHTML = '';
+
+            const alerts = [];
+
+            // Verificar confirmações pendentes
+            const pendingConfirmations = appointments.filter(a => a.status === 'pending_confirmation');
+            if (pendingConfirmations.length > 0) {
+                alerts.push({
+                    type: 'warning',
+                    message: `${pendingConfirmations.length} agendamentos aguardando confirmação`,
+                    action: 'Enviar confirmações'
+                });
+            }
+
+            // Verificar faltas
+            const noShows = appointments.filter(a => a.status === 'no_show');
+            if (noShows.length > 0) {
+                alerts.push({
+                    type: 'danger',
+                    message: `${noShows.length} faltas registradas hoje`,
+                    action: 'Ver detalhes'
+                });
+            }
+
+            // Verificar pacientes sem retorno (exemplo)
+            const patientsWithoutReturn = patients.filter(p => {
+                const lastAppointment = new Date(p.last_appointment);
+                const daysSince = (new Date() - lastAppointment) / (1000 * 60 * 60 * 24);
+                return daysSince > 30;
+            });
+
+            if (patientsWithoutReturn.length > 0) {
+                alerts.push({
+                    type: 'info',
+                    message: `${patientsWithoutReturn.length} pacientes sem retorno há mais de 30 dias`,
+                    action: 'Ver lista'
+                });
+            }
+
+            if (alerts.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">Nenhum alerta no momento</p>';
+                return;
+            }
+
+            alerts.forEach(alert => {
+                const iconClass = alert.type === 'warning'
+                    ? 'fa-clock text-yellow-600'
+                    : alert.type === 'danger'
+                        ? 'fa-triangle-exclamation text-red-600'
+                        : 'fa-circle-info text-blue-600';
+
+                const alertElement = document.createElement('div');
+                alertElement.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                alertElement.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas ${iconClass} mr-3"></i>
+                        <p class="text-sm text-gray-900">${alert.message}</p>
+                    </div>
+                    <button class="text-primary hover:text-primary-dark text-sm font-medium">
+                        ${alert.action}
+                    </button>
+                `;
+                container.appendChild(alertElement);
+            });
+        }
+
+        function populateAdditionalInfo(patients, packages) {
+            // Pacientes sem retorno
+            const patientsContainer = document.getElementById('patientsWithoutReturn');
+            patientsContainer.innerHTML = '';
+
+            const patientsWithoutReturn = patients.filter(p => {
+                const lastAppointment = new Date(p.last_appointment || '2024-01-01');
+                const daysSince = (new Date() - lastAppointment) / (1000 * 60 * 60 * 24);
+                return daysSince > 30;
+            }).slice(0, 3);
+
+            if (patientsWithoutReturn.length === 0) {
+                patientsContainer.innerHTML = '<p class="text-gray-500 text-sm">Nenhum paciente sem retorno</p>';
+            } else {
+                patientsWithoutReturn.forEach(patient => {
+                    const element = document.createElement('div');
+                    element.className = 'flex items-center justify-between rounded-lg border border-gray-200 px-3 py-3';
+                    element.innerHTML = `
+                        <div>
+                            <p class="font-medium text-gray-900">${patient.name}</p>
+                            <p class="text-xs text-gray-600">${patient.phone}</p>
+                        </div>
+                        <button class="text-primary hover:text-primary-dark text-sm">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                    `;
+                    patientsContainer.appendChild(element);
+                });
+            }
+
+            // Pacotes vencendo
+            const packagesContainer = document.getElementById('expiringPackages');
+            packagesContainer.innerHTML = '';
+
+            const expiringPackages = packages.filter(p => {
+                const expiresAt = new Date(p.expires_at);
+                const daysUntil = (expiresAt - new Date()) / (1000 * 60 * 60 * 24);
+                return daysUntil <= 7 && daysUntil > 0;
+            }).slice(0, 3);
+
+            if (expiringPackages.length === 0) {
+                packagesContainer.innerHTML = '<p class="text-gray-500 text-sm">Nenhum pacote vencendo</p>';
+            } else {
+                expiringPackages.forEach(package => {
+                    const element = document.createElement('div');
+                    element.className = 'flex items-center justify-between rounded-lg border border-gray-200 px-3 py-3';
+                    element.innerHTML = `
+                        <div>
+                            <p class="font-medium text-gray-900">${package.patient_name || 'Paciente'}</p>
+                            <p class="text-xs text-gray-600">${package.remaining_sessions} sessões restantes</p>
+                        </div>
+                        <span class="text-xs text-yellow-600 font-medium">
+                            ${Math.ceil((new Date(package.expires_at) - new Date()) / (1000 * 60 * 60 * 24))} dias
+                        </span>
+                    `;
+                    packagesContainer.appendChild(element);
+                });
+            }
+
+            // Horários de hoje
+            const scheduleContainer = document.getElementById('todaySchedule');
+            scheduleContainer.innerHTML = '';
+
+            // Simular horários de funcionamento
+            const businessHours = [
+                { time: '08:00', status: 'occupied' },
+                { time: '09:00', status: 'available' },
+                { time: '10:00', status: 'occupied' },
+                { time: '11:00', status: 'available' },
+                { time: '14:00', status: 'blocked' },
+                { time: '15:00', status: 'occupied' },
+                { time: '16:00', status: 'available' }
+            ];
+
+            businessHours.forEach(hour => {
+                const element = document.createElement('div');
+                element.className = 'flex items-center justify-between rounded-lg border border-gray-200 px-3 py-3';
+                element.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="text-sm font-medium text-gray-900 w-12">${hour.time}</span>
+                        <span class="ml-2 px-2 py-1 rounded-full text-xs font-medium ${
+                            hour.status === 'available' ? 'bg-green-100 text-green-800' :
+                            hour.status === 'occupied' ? 'bg-red-100 text-red-800' :
+                            'bg-gray-100 text-gray-800'
+                        }">
+                            ${hour.status === 'available' ? 'Disponível' : hour.status === 'occupied' ? 'Ocupado' : 'Bloqueado'}
+                        </span>
+                    </div>
+                    <button onclick="openNewAppointment()" class="text-primary hover:text-primary-dark text-sm">
+                        <i class="fas fa-calendar-plus"></i>
+                    </button>
+                `;
+                scheduleContainer.appendChild(element);
+            });
+        }
+
+        function sendPendingConfirmations() {
+            window.location.href = 'messages.html';
+        }
+
+        // Carregar dados ao iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+        });
+    </script>
+</body>
+</html>
+

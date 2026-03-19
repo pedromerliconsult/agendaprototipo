@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacotes - AgendaHealth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="../styles/theme.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">AgendaHealth</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-700" id="userName">Clínica</span>
+                    <button onclick="logout()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-md h-screen sticky top-0">
+            <div class="p-4">
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="appointments.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Agenda</span>
+                    </a>
+                    <a href="patients.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-user-injured"></i>
+                        <span>Pacientes</span>
+                    </a>
+                    <a href="services.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Serviços</span>
+                    </a>
+                    <a href="packages.html" class="flex items-center space-x-3 bg-blue-50 text-blue-700 p-2 rounded-lg">
+                        <i class="fas fa-box"></i>
+                        <span>Pacotes</span>
+                    </a>
+                    <a href="finance.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Financeiro</span>
+                    </a>
+                    <a href="reports.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Relatórios</span>
+                    </a>
+                    <a href="messages.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-envelope"></i>
+                        <span>Mensagens</span>
+                    </a>
+                    <a href="support.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-headset"></i>
+                        <span>Suporte</span>
+                    </a>
+                    <a href="settings.html" class="flex items-center space-x-3 text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Header -->
+            <div class="mb-6">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-3xl font-bold text-gray-800">Pacotes</h2>
+                    <button onclick="openPackageModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                        <i class="fas fa-plus mr-2"></i>Novo Pacote
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex-1 min-w-64">
+                        <input type="text" id="searchInput" placeholder="Buscar pacote por nome ou descrição..." 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="">Todos os status</option>
+                            <option value="active">Ativo</option>
+                            <option value="inactive">Inativo</option>
+                        </select>
+                        <button onclick="searchPackages()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Packages List -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pacote</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sessões</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preço</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Desconto</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Validade</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="packagesTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Packages will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noPackages" class="text-center py-8 text-gray-500 hidden">
+                    <i class="fas fa-box text-4xl mb-4"></i>
+                    <p>Nenhum pacote encontrado</p>
+                </div>
+            </div>
+
+            <!-- Patient Packages Section -->
+            <div class="mt-8 bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-medium text-gray-900">Pacotes de Pacientes</h3>
+                        <button onclick="openPatientPackageModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                            <i class="fas fa-plus mr-2"></i>Novo Pacote Paciente
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Paciente</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pacote</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sessões</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Validade</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientPackagesTableBody" class="bg-white divide-y divide-gray-200">
+                            <!-- Patient packages will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="noPatientPackages" class="text-center py-8 text-gray-500 hidden">
+                    <i class="fas fa-users text-4xl mb-4"></i>
+                    <p>Nenhum pacote de paciente encontrado</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Package Modal -->
+    <div id="packageModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl bg-white rounded-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modalTitle" class="text-lg font-semibold text-gray-900">Novo Pacote</h3>
+                <button onclick="closePackageModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="packageForm" class="space-y-4">
+                <input type="hidden" id="packageId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nome do Pacote *</label>
+                        <input type="text" id="packageName" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Quantidade de Sessões *</label>
+                        <input type="number" id="packageSessions" required min="1" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Preço Total (R$) *</label>
+                        <input type="number" id="packagePrice" required min="0" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Desconto (%)</label>
+                        <input type="number" id="packageDiscount" min="0" max="100" step="0.1" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Validade (dias)</label>
+                        <input type="number" id="packageValidity" min="1" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
+                    <textarea id="packageDescription" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select id="packageStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="active">Ativo</option>
+                        <option value="inactive">Inativo</option>
+                    </select>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" onclick="closePackageModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Salvar Pacote
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Patient Package Modal -->
+    <div id="patientPackageModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-full max-w-2xl bg-white rounded-lg shadow-lg">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-900">Atribuir Pacote ao Paciente</h3>
+                <button onclick="closePatientPackageModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="patientPackageForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Paciente *</label>
+                        <select id="patientId" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Selecione o paciente</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Pacote *</label>
+                        <select id="packageIdSelect" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Selecione o pacote</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Sessões Incluídas</label>
+                        <input type="number" id="includedSessions" readonly class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Validade (dias)</label>
+                        <input type="number" id="packageValidityDays" readonly class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50">
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" onclick="closePatientPackageModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                        Atribuir Pacote
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <script src="../js/app-data.js"></script>
+<script>
+        let packages = [];
+        let patientPackages = [];
+        let patients = [];
+        let currentClinicId = localStorage.getItem('clinicId');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPackages();
+            loadPatientPackages();
+            loadPatients();
+            document.getElementById('packageForm').addEventListener('submit', savePackage);
+            document.getElementById('patientPackageForm').addEventListener('submit', savePatientPackage);
+            document.getElementById('packageIdSelect').addEventListener('change', updatePackageDetails);
+        });
+
+        // Load packages
+        async function loadPackages() {
+            try {
+                const response = await fetch(`tables/packages?clinic_id=${currentClinicId}&limit=100&sort=-created_at`);
+                const data = await response.json();
+                packages = data.data;
+                renderPackages();
+            } catch (error) {
+                console.error('Error loading packages:', error);
+                alert('Erro ao carregar pacotes');
+            }
+        }
+
+        // Load patient packages
+        async function loadPatientPackages() {
+            try {
+                const response = await fetch(`tables/patient_packages?clinic_id=${currentClinicId}&limit=100&sort=-created_at`);
+                const data = await response.json();
+                patientPackages = data.data;
+                renderPatientPackages();
+            } catch (error) {
+                console.error('Error loading patient packages:', error);
+                alert('Erro ao carregar pacotes de pacientes');
+            }
+        }
+
+        // Load patients
+        async function loadPatients() {
+            try {
+                const response = await fetch(`tables/patients?clinic_id=${currentClinicId}&status=active&limit=100&sort=name`);
+                const data = await response.json();
+                patients = data.data;
+                populatePatientSelect();
+            } catch (error) {
+                console.error('Error loading patients:', error);
+                alert('Erro ao carregar pacientes');
+            }
+        }
+
+        // Render packages table
+        function renderPackages() {
+            const tbody = document.getElementById('packagesTableBody');
+            const noPackages = document.getElementById('noPackages');
+            
+            if (packages.length === 0) {
+                tbody.innerHTML = '';
+                noPackages.classList.remove('hidden');
+                return;
+            }
+
+            noPackages.classList.add('hidden');
+            tbody.innerHTML = packages.map(pkg => {
+                const statusClass = pkg.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800';
+                const statusText = pkg.status === 'active' ? 'Ativo' : 'Inativo';
+                const discountText = pkg.discount ? `${pkg.discount}%` : '-';
+                const validityText = pkg.validity_days ? `${pkg.validity_days} dias` : 'Sem validade';
+                
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                        <i class="fas fa-box text-purple-600"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-medium text-gray-900">${pkg.name}</div>
+                                    <div class="text-sm text-gray-500">${pkg.description || 'Sem descrição'}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${pkg.sessions_quantity} sessões</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">R$ ${parseFloat(pkg.price).toFixed(2)}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${discountText}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${validityText}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="editPackage('${pkg.id}')" class="text-blue-600 hover:text-blue-900 mr-3">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="duplicatePackage('${pkg.id}')" class="text-green-600 hover:text-green-900 mr-3">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button onclick="deletePackage('${pkg.id}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Render patient packages
+        function renderPatientPackages() {
+            const tbody = document.getElementById('patientPackagesTableBody');
+            const noPatientPackages = document.getElementById('noPatientPackages');
+            
+            if (patientPackages.length === 0) {
+                tbody.innerHTML = '';
+                noPatientPackages.classList.remove('hidden');
+                return;
+            }
+
+            noPatientPackages.classList.add('hidden');
+            tbody.innerHTML = patientPackages.map(pp => {
+                const patient = patients.find(p => p.id === pp.patient_id);
+                const pkg = packages.find(p => p.id === pp.package_id);
+                const patientName = patient ? `${patient.name} ${patient.last_name}` : 'Paciente não encontrado';
+                const packageName = pkg ? pkg.name : 'Pacote não encontrado';
+                
+                const statusClass = pp.status === 'active' ? 'bg-green-100 text-green-800' : 
+                                 pp.status === 'completed' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800';
+                const statusText = pp.status === 'active' ? 'Ativo' : 
+                                  pp.status === 'completed' ? 'Completo' : 'Vencido';
+                
+                const expireDate = new Date(pp.created_at + (pkg?.validity_days || 0) * 24 * 60 * 60 * 1000);
+                const now = new Date();
+                const daysUntilExpire = Math.ceil((expireDate - now) / (1000 * 60 * 60 * 24));
+                const expireText = daysUntilExpire > 0 ? `${daysUntilExpire} dias restantes` : 'Vencido';
+                
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">${patientName}</div>
+                            <div class="text-sm text-gray-500">${patient?.phone || ''}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">${packageName}</div>
+                            <div class="text-sm text-gray-500">${expireText}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${pp.used_sessions}/${pp.total_sessions} usadas</div>
+                            <div class="text-sm text-gray-500">${pp.remaining_sessions} restantes</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${expireDate.toLocaleDateString('pt-BR')}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusClass}">
+                                ${statusText}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="viewPatientPackageDetails('${pp.id}')" class="text-blue-600 hover:text-blue-900 mr-3">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button onclick="markPackageComplete('${pp.id}')" class="text-green-600 hover:text-green-900 mr-3" ${pp.status !== 'active' ? 'disabled' : ''}>
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button onclick="deletePatientPackage('${pp.id}')" class="text-red-600 hover:text-red-900">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Populate patient select
+        function populatePatientSelect() {
+            const patientSelect = document.getElementById('patientId');
+            const packageSelect = document.getElementById('packageIdSelect');
+            
+            patientSelect.innerHTML = '<option value="">Selecione o paciente</option>';
+            patients.forEach(patient => {
+                patientSelect.innerHTML += `<option value="${patient.id}">${patient.name} ${patient.last_name}</option>`;
+            });
+            
+            packageSelect.innerHTML = '<option value="">Selecione o pacote</option>';
+            packages.forEach(pkg => {
+                packageSelect.innerHTML += `<option value="${pkg.id}">${pkg.name} - ${pkg.sessions_quantity} sessões</option>`;
+            });
+        }
+
+        // Update package details
+        function updatePackageDetails() {
+            const packageId = document.getElementById('packageIdSelect').value;
+            const pkg = packages.find(p => p.id === packageId);
+            
+            if (pkg) {
+                document.getElementById('includedSessions').value = pkg.sessions_quantity;
+                document.getElementById('packageValidityDays').value = pkg.validity_days || 'Sem validade';
+            } else {
+                document.getElementById('includedSessions').value = '';
+                document.getElementById('packageValidityDays').value = '';
+            }
+        }
+
+        // Search packages
+        function searchPackages() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            let filtered = packages;
+            
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) ||
+                    (p.description && p.description.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            if (statusFilter) {
+                filtered = filtered.filter(p => p.status === statusFilter);
+            }
+            
+            packages = filtered;
+            renderPackages();
+        }
+
+        // Open package modal
+        function openPackageModal(packageId = null) {
+            const modal = document.getElementById('packageModal');
+            const form = document.getElementById('packageForm');
+            
+            if (packageId) {
+                const pkg = packages.find(p => p.id === packageId);
+                if (pkg) {
+                    document.getElementById('modalTitle').textContent = 'Editar Pacote';
+                    document.getElementById('packageId').value = pkg.id;
+                    document.getElementById('packageName').value = pkg.name;
+                    document.getElementById('packageSessions').value = pkg.sessions_quantity;
+                    document.getElementById('packagePrice').value = pkg.price;
+                    document.getElementById('packageDiscount').value = pkg.discount || '';
+                    document.getElementById('packageValidity').value = pkg.validity_days || '';
+                    document.getElementById('packageDescription').value = pkg.description || '';
+                    document.getElementById('packageStatus').value = pkg.status;
+                }
+            } else {
+                document.getElementById('modalTitle').textContent = 'Novo Pacote';
+                form.reset();
+                document.getElementById('packageId').value = '';
+                document.getElementById('packageStatus').value = 'active';
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Open patient package modal
+        function openPatientPackageModal() {
+            const modal = document.getElementById('patientPackageModal');
+            modal.classList.remove('hidden');
+        }
+
+        // Close package modal
+        function closePackageModal() {
+            document.getElementById('packageModal').classList.add('hidden');
+            document.getElementById('packageForm').reset();
+        }
+
+        // Close patient package modal
+        function closePatientPackageModal() {
+            document.getElementById('patientPackageModal').classList.add('hidden');
+            document.getElementById('patientPackageForm').reset();
+        }
+
+        // Save package
+        async function savePackage(e) {
+            e.preventDefault();
+            
+            const packageId = document.getElementById('packageId').value;
+            const packageData = {
+                clinic_id: currentClinicId,
+                name: document.getElementById('packageName').value,
+                sessions_quantity: parseInt(document.getElementById('packageSessions').value),
+                price: parseFloat(document.getElementById('packagePrice').value),
+                discount: document.getElementById('packageDiscount').value ? parseFloat(document.getElementById('packageDiscount').value) : null,
+                validity_days: document.getElementById('packageValidity').value ? parseInt(document.getElementById('packageValidity').value) : null,
+                description: document.getElementById('packageDescription').value,
+                status: document.getElementById('packageStatus').value
+            };
+
+            try {
+                let response;
+                if (packageId) {
+                    response = await fetch(`tables/packages/${packageId}`, {
+                        method: 'PUT',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(packageData)
+                    });
+                } else {
+                    response = await fetch('tables/packages', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(packageData)
+                    });
+                }
+
+                if (response.ok) {
+                    alert('Pacote salvo com sucesso!');
+                    closePackageModal();
+                    loadPackages();
+                } else {
+                    throw new Error('Erro ao salvar pacote');
+                }
+            } catch (error) {
+                console.error('Error saving package:', error);
+                alert('Erro ao salvar pacote');
+            }
+        }
+
+        // Save patient package
+        async function savePatientPackage(e) {
+            e.preventDefault();
+            
+            const patientId = document.getElementById('patientId').value;
+            const packageId = document.getElementById('packageIdSelect').value;
+            const pkg = packages.find(p => p.id === packageId);
+            
+            if (!pkg) {
+                alert('Selecione um pacote válido');
+                return;
+            }
+
+            const patientPackageData = {
+                clinic_id: currentClinicId,
+                patient_id: patientId,
+                package_id: packageId,
+                total_sessions: pkg.sessions_quantity,
+                used_sessions: 0,
+                remaining_sessions: pkg.sessions_quantity,
+                status: 'active',
+                expires_at: pkg.validity_days ? new Date(Date.now() + pkg.validity_days * 24 * 60 * 60 * 1000).toISOString() : null
+            };
+
+            try {
+                const response = await fetch('tables/patient_packages', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(patientPackageData)
+                });
+
+                if (response.ok) {
+                    alert('Pacote atribuído ao paciente com sucesso!');
+                    closePatientPackageModal();
+                    loadPatientPackages();
+                } else {
+                    throw new Error('Erro ao atribuir pacote');
+                }
+            } catch (error) {
+                console.error('Error saving patient package:', error);
+                alert('Erro ao atribuir pacote ao paciente');
+            }
+        }
+
+        // Edit package
+        function editPackage(packageId) {
+            openPackageModal(packageId);
+        }
+
+        // Duplicate package
+        function duplicatePackage(packageId) {
+            const pkg = packages.find(p => p.id === packageId);
+            if (pkg) {
+                const duplicatedPackage = {
+                    ...pkg,
+                    name: `${pkg.name} (Cópia)`,
+                    id: null
+                };
+                
+                document.getElementById('modalTitle').textContent = 'Duplicar Pacote';
+                document.getElementById('packageId').value = '';
+                document.getElementById('packageName').value = duplicatedPackage.name;
+                document.getElementById('packageSessions').value = duplicatedPackage.sessions_quantity;
+                document.getElementById('packagePrice').value = duplicatedPackage.price;
+                document.getElementById('packageDiscount').value = duplicatedPackage.discount || '';
+                document.getElementById('packageValidity').value = duplicatedPackage.validity_days || '';
+                document.getElementById('packageDescription').value = duplicatedPackage.description || '';
+                document.getElementById('packageStatus').value = duplicatedPackage.status;
+                
+                document.getElementById('packageModal').classList.remove('hidden');
+            }
+        }
+
+        // Delete package
+        async function deletePackage(packageId) {
+            if (confirm('Tem certeza que deseja excluir este pacote?')) {
+                try {
+                    const response = await fetch(`tables/packages/${packageId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        alert('Pacote excluído com sucesso!');
+                        loadPackages();
+                    } else {
+                        throw new Error('Erro ao excluir pacote');
+                    }
+                } catch (error) {
+                    console.error('Error deleting package:', error);
+                    alert('Erro ao excluir pacote');
+                }
+            }
+        }
+
+        // View patient package details
+        function viewPatientPackageDetails(ppId) {
+            const pp = patientPackages.find(p => p.id === ppId);
+            if (pp) {
+                alert(`Detalhes do Pacote:\n\nPaciente: ${patients.find(p => p.id === pp.patient_id)?.name || 'Não encontrado'}\nPacote: ${packages.find(p => p.id === pp.package_id)?.name || 'Não encontrado'}\nSessões: ${pp.used_sessions}/${pp.total_sessions}\nStatus: ${pp.status}`);
+            }
+        }
+
+        // Mark package complete
+        async function markPackageComplete(ppId) {
+            if (confirm('Marcar este pacote como completo?')) {
+                try {
+                    const response = await fetch(`tables/patient_packages/${ppId}`, {
+                        method: 'PATCH',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({status: 'completed'})
+                    });
+
+                    if (response.ok) {
+                        alert('Pacote marcado como completo!');
+                        loadPatientPackages();
+                    } else {
+                        throw new Error('Erro ao marcar pacote');
+                    }
+                } catch (error) {
+                    console.error('Error marking package complete:', error);
+                    alert('Erro ao marcar pacote como completo');
+                }
+            }
+        }
+
+        // Delete patient package
+        async function deletePatientPackage(ppId) {
+            if (confirm('Tem certeza que deseja excluir este pacote do paciente?')) {
+                try {
+                    const response = await fetch(`tables/patient_packages/${ppId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        alert('Pacote excluído com sucesso!');
+                        loadPatientPackages();
+                    } else {
+                        throw new Error('Erro ao excluir pacote');
+                    }
+                } catch (error) {
+                    console.error('Error deleting patient package:', error);
+                    alert('Erro ao excluir pacote do paciente');
+                }
+            }
+        }
+
+        // Logout
+        function logout() {
+            localStorage.clear();
+            window.location.href = '../index.html';
+        }
+    </script>
+</body>
+</html>
